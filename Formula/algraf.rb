@@ -2,8 +2,8 @@ class Algraf < Formula
   desc "Block-scoped, algebraic grammar-of-graphics DSL"
   homepage "https://github.com/williamcotton/algraf"
   url "https://github.com/williamcotton/algraf.git",
-      tag:      "v1.1.0",
-      revision: "044a5c183bc4e139fa973460db5e10d46de90d68"
+      tag:      "v1.2.0",
+      revision: "77baed38470e82c7694636f4c6645f64faa750f9"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/williamcotton/algraf.git", branch: "main"
 
@@ -29,5 +29,7 @@ class Algraf < Formula
       }
     ALGRAF
     assert_match "algraf-geom-rect", shell_output("#{bin}/algraf render timeline.ag")
+    proof = JSON.parse(shell_output("#{bin}/algraf verify timeline.ag --require dimensions=2 --json"))
+    assert_equal "proven", proof.fetch("status")
   end
 end
