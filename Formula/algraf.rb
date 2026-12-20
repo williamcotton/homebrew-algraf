@@ -2,8 +2,8 @@ class Algraf < Formula
   desc "Block-scoped, algebraic grammar-of-graphics DSL"
   homepage "https://github.com/williamcotton/algraf"
   url "https://github.com/williamcotton/algraf.git",
-      tag:      "v1.0.10",
-      revision: "ae300cd4abd6f0233d33207c8158d8b963a8ea06"
+      tag:      "v1.1.0",
+      revision: "044a5c183bc4e139fa973460db5e10d46de90d68"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/williamcotton/algraf.git", branch: "main"
 
@@ -24,7 +24,6 @@ class Algraf < Formula
 
     (testpath/"tasks.csv").write("task,start,finish\nLaunch,2026-05-25,2026-05-29\n")
     (testpath/"timeline.ag").write <<~ALGRAF
-      Algraf(version: "1.0")
       Chart(data: "tasks.csv") {
           Space((start .. finish) * task) { Rect() }
       }
