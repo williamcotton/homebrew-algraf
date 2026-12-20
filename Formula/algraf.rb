@@ -2,8 +2,8 @@ class Algraf < Formula
   desc "Block-scoped, algebraic grammar-of-graphics DSL"
   homepage "https://github.com/williamcotton/algraf"
   url "https://github.com/williamcotton/algraf.git",
-      tag:      "v1.2.0",
-      revision: "77baed38470e82c7694636f4c6645f64faa750f9"
+      tag:      "v1.3.0",
+      revision: "7e94da487317ba23e4854887c593eb72e48230f4"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/williamcotton/algraf.git", branch: "main"
 
@@ -21,6 +21,8 @@ class Algraf < Formula
     end
 
     assert_equal "algraf #{version}", reported_version
+    results = JSON.parse(shell_output("#{bin}/algraf describe --search 'pie charts on a map' --limit 1 --json"))
+    assert_equal "examples.election", results.fetch("items").first.fetch("id")
 
     (testpath/"tasks.csv").write("task,start,finish\nLaunch,2026-05-25,2026-05-29\n")
     (testpath/"timeline.ag").write <<~ALGRAF
