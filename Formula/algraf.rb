@@ -2,8 +2,8 @@ class Algraf < Formula
   desc "Block-scoped, algebraic grammar-of-graphics DSL"
   homepage "https://github.com/williamcotton/algraf"
   url "https://github.com/williamcotton/algraf.git",
-      tag:      "v1.3.1",
-      revision: "97b9690da1034bc256af7e47c4f11c7b785d6b6a"
+      tag:      "v1.4.0",
+      revision: "e0f49f9590d4a3839142f25d5dcd39adab4173ed"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/williamcotton/algraf.git", branch: "main"
 
@@ -23,6 +23,12 @@ class Algraf < Formula
     assert_equal "algraf #{version}", reported_version
     results = JSON.parse(shell_output("#{bin}/algraf describe --search 'pie charts on a map' --limit 1 --json"))
     assert_equal "examples.election", results.fetch("items").first.fetch("id")
+
+    system bin/"algraf", "describe", "examples.treemap", "--write", "treemap"
+    trace = JSON.parse(shell_output("#{bin}/algraf explain treemap/treemap.ag --cell cells:2 --json"))
+    cell = trace.fetch("partitions").fetch("cells").first
+    assert_equal [2], cell.fetch("inputRows")
+    assert_in_delta 0.4, cell.fetch("areaFraction"), 1e-12
 
     (testpath/"tasks.csv").write("task,start,finish\nLaunch,2026-05-25,2026-05-29\n")
     (testpath/"timeline.ag").write <<~ALGRAF
