@@ -2,8 +2,8 @@ class Algraf < Formula
   desc "Block-scoped, algebraic grammar-of-graphics DSL"
   homepage "https://github.com/williamcotton/algraf"
   url "https://github.com/williamcotton/algraf.git",
-      tag:      "v1.4.0",
-      revision: "e0f49f9590d4a3839142f25d5dcd39adab4173ed"
+      tag:      "v1.4.21",
+      revision: "ddc93d17e9b84f0ff4046d6f4704de9c0d15a28f"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/williamcotton/algraf.git", branch: "main"
 
